@@ -5,7 +5,6 @@ import android.util.Log;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.HashMap;
 
 import ro.pub.cs.systems.eim.practicaltest02v10.general.Constants;
 
@@ -13,28 +12,19 @@ public class ServerThread extends Thread {
 
     private ServerSocket serverSocket = null;
 
-    private HashMap<String, String> data;
+
     public ServerThread(int port) {
         try {
             this.serverSocket = new ServerSocket(port);
         } catch (IOException ioException) {
             Log.e(Constants.TAG, "An exception has occurred: " + ioException.getMessage());
         }
-        this.data = new HashMap<>();
     }
 
     public ServerSocket getServerSocket() {
         return serverSocket;
     }
-    // Metoda setData:
-    public synchronized void setData(String key, String value) {
-        this.data.put(key, value);
-    }
 
-    // Metoda getData:
-    public synchronized String getData(String key) {
-        return data.get(key);
-    }
 
     @Override
     public void run() {

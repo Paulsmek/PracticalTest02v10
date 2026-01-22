@@ -42,6 +42,7 @@ public class PracticalTest02v10MainActivity extends AppCompatActivity {
                 return;
             }
             serverThread.start();
+            Toast.makeText(getApplicationContext(), "Server pornit pe portul " + serverPort, Toast.LENGTH_SHORT).show();
         }
 
     }
@@ -69,15 +70,6 @@ public class PracticalTest02v10MainActivity extends AppCompatActivity {
 
             pokemonImageView.setImageDrawable(null);
 
-//            ClientThread clientThread = new ClientThread(
-//                    clientAddress,
-//                    Integer.parseInt(clientPort),
-//                    pokemonName,
-//                    abilitiesTextView,
-//                    typesTextView,
-//                    pokemonImageView
-//            );
-//            clientThread.start();
         }
 
     }
@@ -94,12 +86,6 @@ public class PracticalTest02v10MainActivity extends AppCompatActivity {
 
         clientAddressEditText = (EditText)findViewById(R.id.client_address_edit_text);
         clientPortEditText = (EditText)findViewById(R.id.client_port_edit_text);
-//        pokemonNameInput = (EditText)findViewById(R.id.pokemon_name_input);
-//        pokemonImageView = (ImageView)findViewById(R.id.pokemon_image);
-//        abilitiesTextView = (TextView)findViewById(R.id.abilities_tv);
-//        typesTextView = (TextView)findViewById(R.id.types_tv);
-//        Button getPokemonButton = (Button) findViewById(R.id.get_pokemon_button);
-        //getPokemonButton.setOnClickListener(getWeatherForecastButtonClickListener);
     }
 
     @Override
