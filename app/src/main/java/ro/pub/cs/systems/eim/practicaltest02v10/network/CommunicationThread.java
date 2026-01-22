@@ -64,9 +64,12 @@ public class CommunicationThread extends Thread {
             JSONObject typeObj = typesArray.getJSONObject(0).getJSONObject("type");
             typesSb.append(typeObj.getString("name"));
 
-            printWriter.println(abilitiesSb);
-            printWriter.println(typesSb);
-            printWriter.println(imageUrl);
+//            printWriter.println(abilitiesSb);
+//            printWriter.println(typesSb);
+//            printWriter.println(imageUrl);
+//            printWriter.flush();
+            String result = abilitiesSb.toString() + ";" + typesSb.toString() + ";" + imageUrl;
+            printWriter.println(result);
             printWriter.flush();
 
         } catch (IOException | JSONException ioException) {

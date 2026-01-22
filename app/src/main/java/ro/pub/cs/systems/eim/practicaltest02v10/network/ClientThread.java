@@ -1,13 +1,14 @@
 package ro.pub.cs.systems.eim.practicaltest02v10.network;
 
 import android.util.Log;
+import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.Socket;
+import com.bumptech.glide.Glide;
 
 import ro.pub.cs.systems.eim.practicaltest02v10.general.Constants;
 import ro.pub.cs.systems.eim.practicaltest02v10.general.Utilities;
@@ -16,18 +17,20 @@ public class ClientThread extends Thread {
 
     private final String address;
     private final int port;
-    private final String prefix;
-    private final String informationType;
-    private final TextView weatherForecastTextView;
+
+    private final String pokemonName;
+    private ImageView pokemonImage;
+    private TextView abilitiesTv, typesTv;
 
     private Socket socket;
 
-    public ClientThread(String address, int port, String prefix, String informationType, TextView weatherForecastTextView) {
+    public ClientThread(String address, int port, String pokemonName, TextView abilitiesTv, TextView typesTv, ImageView pokemonImage) {
         this.address = address;
         this.port = port;
-        this.prefix = prefix;
-        this.informationType = informationType;
-        this.weatherForecastTextView = weatherForecastTextView;
+        this.pokemonName = pokemonName;
+        this.abilitiesTv = abilitiesTv;
+        this.typesTv = typesTv;
+        this.pokemonImage = pokemonImage;
     }
 
     @Override
@@ -36,24 +39,26 @@ public class ClientThread extends Thread {
             socket = new Socket(address, port);
             BufferedReader bufferedReader = Utilities.getReader(socket);
             PrintWriter printWriter = Utilities.getWriter(socket);
-            printWriter.println(prefix);
+            printWriter.println(pokemonName);
             printWriter.flush();
-            printWriter.flush();
-            String information;
-            while ((information = bufferedReader.readLine()) != null) {
-                final String result = information;
+            String line = bufferedReader.readLine();
+            if (line != null) {
+                String[] parts = line.split(";");
 
-                // UI Thread update
-                weatherForecastTextView.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        // Cerința cere Toast:
-                        Toast.makeText(weatherForecastTextView.getContext(), result, Toast.LENGTH_LONG).show();
+                if (parts.length >= 3) {
+                    String abilities = parts[0];
+                    String types = parts[1];
+                    String url = parts[2];
 
-                        // Opțional lasă și setText ca să vezi și pe ecran:
-                        weatherForecastTextView.setText(result);
-                    }
-                });
+                    pokemonImage.post(() -> {
+                        abilitiesTv.setText("Ability: " + abilities);
+                        typesTv.setText("Type: " + types);
+
+                        Glide.with(pokemonImage.getContext())
+                                .load(url)
+                                .into(pokemonImage);
+                    });
+                }
             }
         } catch (IOException ioException) {
             Log.e(Constants.TAG, "[CLIENT THREAD] An exception has occurred: " + ioException.getMessage());
